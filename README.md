@@ -49,7 +49,7 @@ go test ./...     # run calculator engine tests (run wails3 build once first so 
 cd frontend; bunx tsc --noEmit   # type-check the frontend
 ```
 
-Pushing to `main` is protected: changes go through a pull request with at least one approving review. The GitHub Actions workflow (`.github/workflows/build.yml`) builds the exe on every push and PR, uploads it as an artifact, and attaches it to a release when a `v*` tag is pushed.
+Pushing to `main` is protected: contributors go through a pull request with at least one approving review and a passing `windows` CI check; repository admins are on the bypass list. The GitHub Actions workflow (`.github/workflows/build.yml`) builds the exe on every push and PR, uploads it as an artifact, and attaches it to a release when a `v*` tag is pushed.
 
 ## Architecture
 
