@@ -31,11 +31,12 @@ jobs:
           go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0
           "$(go env GOPATH)\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
 
-      - name: Test
-        run: go test ./...
-
       - name: Build
         run: wails3 build
+
+      # main.go embeds frontend/dist, so tests run after the first build creates it.
+      - name: Test
+        run: go test ./...
 
       - name: Upload exe
         uses: actions/upload-artifact@v4

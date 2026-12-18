@@ -45,9 +45,11 @@ A Windows Calculator–style desktop calculator with a Farsi, right-to-left inte
 ```powershell
 wails3 dev        # run with hot reload
 wails3 build      # build bin/calculator-farsi-golang.exe
-go test ./...     # run calculator engine tests
+go test ./...     # run calculator engine tests (run wails3 build once first so frontend/dist exists)
 cd frontend; bunx tsc --noEmit   # type-check the frontend
 ```
+
+Pushing to `main` is protected: changes go through a pull request with at least one approving review. The GitHub Actions workflow (`.github/workflows/build.yml`) builds the exe on every push and PR, uploads it as an artifact, and attaches it to a release when a `v*` tag is pushed.
 
 ## Architecture
 
