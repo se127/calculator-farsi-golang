@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="color-scheme" content="light dark"/>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+    <title>ماشین حساب</title>
+</head>
+<body>
+<div class="app" id="app">
+    <div class="scrim" id="scrim" hidden></div>
+
+    <main class="calc" aria-label="ماشین حساب">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="16" height="20" x="4" y="2" rx="2"/>
+                        <line x1="8" x2="16" y1="6" y2="6"/>
+                        <line x1="16" x2="16" y1="14" y2="18"/>
+                        <path d="M16 10h.01"/>
+                        <path d="M12 10h.01"/>
+                        <path d="M8 10h.01"/>
+                        <path d="M12 14h.01"/>
+                        <path d="M8 14h.01"/>
+                        <path d="M12 18h.01"/>
+                        <path d="M8 18h.01"/>
+                    </svg>
+                </div>
+                <div class="brand-copy">
+                    <span class="brand-title">ماشین حساب</span>
+                    <span class="brand-mode">حالت استاندارد</span>
+                </div>
+            </div>
+
+            <div class="top-actions">
+                <button type="button" class="icon-button" id="themeButton" title="پوسته تاریک" aria-label="تغییر پوسته">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>
+                    </svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2"/>
+                        <path d="M12 20v2"/>
+                        <path d="m4.93 4.93 1.41 1.41"/>
+                        <path d="m17.66 17.66 1.41 1.41"/>
+                        <path d="M2 12h2"/>
+                        <path d="M20 12h2"/>
+                        <path d="m6.34 17.66-1.41 1.41"/>
+                        <path d="m19.07 4.93-1.41 1.41"/>
+                    </svg>
+                </button>
+                <button type="button" class="icon-button" id="memoryButton" title="حافظه" aria-label="نمایش حافظه">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                        <path d="M3 5v14a9 3 0 0 0 18 0V5"/>
+                        <path d="M3 12a9 3 0 0 0 18 0"/>
+                    </svg>
+                    <span class="badge" id="memoryBadge" hidden></span>
+                </button>
+                <button type="button" class="icon-button" id="historyButton" title="تاریخچه (Ctrl+H)" aria-label="نمایش تاریخچه">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                        <path d="M3 3v5h5"/>
+                        <path d="M12 7v5l4 2"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <section class="display" aria-label="صفحه نتیجه">
+            <div class="expression-row">
+                <span class="expression" id="expression" dir="ltr"></span>
+            </div>
+            <div class="result-row">
+                <output class="result" id="result" dir="ltr" aria-live="polite" aria-atomic="true">۰</output>
+            </div>
+        </section>
+
+        <div class="memory-bar" dir="ltr" role="toolbar" aria-label="حافظه">
+            <button type="button" class="memory-key" data-cmd="memory:clear" title="پاک کردن حافظه (Ctrl+L)">MC</button>
+            <button type="button" class="memory-key" data-cmd="memory:recall" title="بازیابی حافظه (Ctrl+R)">MR</button>
+            <button type="button" class="memory-key" data-cmd="memory:add" title="افزودن به حافظه (Ctrl+P)">M+</button>
+            <button type="button" class="memory-key" data-cmd="memory:subtract" title="کم کردن از حافظه (Ctrl+Q)">M−</button>
+            <button type="button" class="memory-key" data-cmd="memory:store" title="ذخیره در حافظه (Ctrl+M)">MS</button>
+            <button type="button" class="memory-list-button" id="memoryListButton" title="نمایش حافظه" aria-label="نمایش حافظه">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="keypad" dir="ltr" role="group" aria-label="دکمه های ماشین حساب">
+            <button type="button" class="key key-function" data-cmd="percent" title="درصد (%)">٪</button>
+            <button type="button" class="key key-function" data-cmd="clearEntry" title="پاک کردن ورودی (Delete)">CE</button>
+            <button type="button" class="key key-function" data-cmd="clear" title="پاک کردن همه (Esc)">C</button>
+            <button type="button" class="key key-function key-icon" data-cmd="backspace" title="حذف آخرین رقم (Backspace)" aria-label="حذف آخرین رقم">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/>
+                    <path d="m12 9 6 6"/>
+                    <path d="m18 9-6 6"/>
+                </svg>
+            </button>
+
+            <button type="button" class="key key-function key-math" data-cmd="reciprocal" title="معکوس (R)">1/x</button>
+            <button type="button" class="key key-function key-math" data-cmd="square" title="مربع">x²</button>
+            <button type="button" class="key key-function key-math" data-cmd="sqrt" title="ریشه دوم (@)">√x</button>
+            <button type="button" class="key key-operator" data-cmd="op:/" data-op="÷" title="تقسیم (/)" aria-label="تقسیم">÷</button>
+
+            <button type="button" class="key key-number" data-cmd="digit:7">۷</button>
+            <button type="button" class="key key-number" data-cmd="digit:8">۸</button>
+            <button type="button" class="key key-number" data-cmd="digit:9">۹</button>
+            <button type="button" class="key key-operator" data-cmd="op:*" data-op="×" title="ضرب (*)" aria-label="ضرب">×</button>
+
+            <button type="button" class="key key-number" data-cmd="digit:4">۴</button>
+            <button type="button" class="key key-number" data-cmd="digit:5">۵</button>
+            <button type="button" class="key key-number" data-cmd="digit:6">۶</button>
+            <button type="button" class="key key-operator" data-cmd="op:-" data-op="-" title="تفریق (-)" aria-label="تفریق">−</button>
+
+            <button type="button" class="key key-number" data-cmd="digit:1">۱</button>
+            <button type="button" class="key key-number" data-cmd="digit:2">۲</button>
+            <button type="button" class="key key-number" data-cmd="digit:3">۳</button>
+            <button type="button" class="key key-operator" data-cmd="op:+" data-op="+" title="جمع (+)" aria-label="جمع">+</button>
+
+            <button type="button" class="key key-number key-negate" data-cmd="negate" title="تغییر علامت (F9)" aria-label="تغییر علامت">±</button>
+            <button type="button" class="key key-number" data-cmd="digit:0">۰</button>
+            <button type="button" class="key key-number" data-cmd="decimal" title="ممیز" aria-label="ممیز">٫</button>
+            <button type="button" class="key key-equals" data-cmd="equals" title="مساوی (Enter)" aria-label="مساوی">=</button>
+        </div>
+    </main>
+
+    <aside class="side-panel" id="sidePanel" aria-label="تاریخچه و حافظه" hidden>
+        <header class="panel-head">
+            <div class="panel-tabs" role="tablist" aria-label="تاریخچه و حافظه">
+                <button type="button" class="panel-tab is-active" id="historyTab" role="tab" aria-selected="true" aria-controls="historyPanel" data-tab="history">تاریخچه</button>
+                <button type="button" class="panel-tab" id="memoryTab" role="tab" aria-selected="false" aria-controls="memoryPanel" data-tab="memory">حافظه</button>
+            </div>
+            <button type="button" class="icon-button panel-close" id="closePanelButton" title="بستن" aria-label="بستن پنل">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </header>
+
+        <div class="panel-body">
+            <section class="panel-section" id="historyPanel" role="tabpanel" aria-labelledby="historyTab">
+                <div class="panel-subhead">
+                    <span>محاسبه های اخیر</span>
+                    <button type="button" class="text-button" id="clearHistoryButton" title="پاک کردن تاریخچه (Ctrl+Shift+D)">پاک کردن همه</button>
+                </div>
+                <div class="panel-list" id="historyList"></div>
+                <div class="empty-state" id="historyEmpty">
+                    <div class="empty-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                            <path d="M3 3v5h5"/>
+                            <path d="M12 7v5l4 2"/>
+                        </svg>
+                    </div>
+                    <p class="empty-title">هنوز محاسبه ای انجام نشده است</p>
+                    <p class="empty-text">نتیجه محاسبه ها اینجا نمایش داده می شود.</p>
+                </div>
+            </section>
+
+            <section class="panel-section" id="memoryPanel" role="tabpanel" aria-labelledby="memoryTab" hidden>
+                <div class="panel-subhead">
+                    <span>مقدارهای ذخیره شده</span>
+                    <button type="button" class="text-button" id="clearMemoryButton">پاک کردن همه</button>
+                </div>
+                <div class="panel-list" id="memoryList"></div>
+                <div class="empty-state" id="memoryEmpty">
+                    <div class="empty-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                            <path d="M3 5v14a9 3 0 0 0 18 0V5"/>
+                            <path d="M3 12a9 3 0 0 0 18 0"/>
+                        </svg>
+                    </div>
+                    <p class="empty-title">حافظه ای ذخیره نشده است</p>
+                    <p class="empty-text">با دکمه MS مقدار فعلی را در حافظه ذخیره کنید.</p>
+                </div>
+            </section>
+        </div>
+    </aside>
+</div>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

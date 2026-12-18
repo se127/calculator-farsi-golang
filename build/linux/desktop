@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=Calculator Farsi
+Comment=A Farsi calculator built with Go and Vazirmatn
+# The Exec line includes %u to pass the URL to the application
+Exec=/usr/local/bin/calculator-farsi-golang %u
+Terminal=false
+Type=Application
+Icon=calculator-farsi-golang
+Categories=Utility;
+StartupWMClass=calculator-farsi-golang
+
+ 
